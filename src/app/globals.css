@@ -1,0 +1,798 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Primary scale — text-primary-100, bg-primary-500, etc. */
+  --color-primary-50: var(--primary-50);
+  --color-primary-100: var(--primary-100);
+  --color-primary-200: var(--primary-200);
+  --color-primary-300: var(--primary-300);
+  --color-primary-400: var(--primary-400);
+  --color-primary-500: var(--primary-500);
+  --color-primary-600: var(--primary-600);
+  --color-primary-700: var(--primary-700);
+  --color-primary-800: var(--primary-800);
+  --color-primary-900: var(--primary-900);
+
+  /* Solid fills that carry text-white keep a deep tone in dark mode, while the
+     same steps used as text/borders brighten (see .dark). */
+  --background-color-primary-500: var(--primary-fill-500);
+  --background-color-primary-600: var(--primary-fill-600);
+  --background-color-primary-700: var(--primary-fill-700);
+  --background-color-primary-800: var(--primary-fill-800);
+
+  /* Grays (natural) — text-natural-500, bg-natural-200, etc. */
+  --color-natural-25: var(--natural-25);
+  --color-natural-50: var(--natural-50);
+  --color-natural-100: var(--natural-100);
+  --color-natural-200: var(--natural-200);
+  --color-natural-300: var(--natural-300);
+  --color-natural-400: var(--natural-400);
+  --color-natural-500: var(--natural-500);
+  --color-natural-600: var(--natural-600);
+  --color-natural-700: var(--natural-700);
+  --color-natural-800: var(--natural-800);
+  --color-natural-900: var(--natural-900);
+  --background-color-natural-900: var(--natural-fill-900);
+
+  /* Zinc 100–300 (form borders/fills) follow the natural scale so they theme too */
+  --color-zinc-100: var(--natural-100);
+  --color-zinc-200: var(--natural-200);
+  --color-zinc-300: var(--natural-300);
+
+  /* Gray — bg-gray-400 (table header background) */
+  --color-gray-400: var(--gray-400);
+
+  /* Error — text-error-500, bg-error-50, etc. */
+  --color-error-50: var(--error-50);
+  --color-error-100: var(--error-100);
+  --color-error-200: var(--error-200);
+  --color-error-300: var(--error-300);
+  --color-error-400: var(--error-400);
+  --color-error-500: var(--error-500);
+  --color-error-600: var(--error-600);
+  --color-error-700: var(--error-700);
+  --color-error-800: var(--error-800);
+  --color-error-900: var(--error-900);
+  --background-color-error-500: var(--error-fill-500);
+  --background-color-error-600: var(--error-fill-600);
+
+  /* Warning */
+  --color-warning-50: var(--warning-50);
+  --color-warning-100: var(--warning-100);
+  --color-warning-200: var(--warning-200);
+  --color-warning-300: var(--warning-300);
+  --color-warning-400: var(--warning-400);
+  --color-warning-500: var(--warning-500);
+  --color-warning-600: var(--warning-600);
+  --color-warning-700: var(--warning-700);
+  --color-warning-800: var(--warning-800);
+  --color-warning-900: var(--warning-900);
+
+  /* Success scale */
+  --color-success-50: var(--success-50);
+  --color-success-100: var(--success-100);
+  --color-success-200: var(--success-200);
+  --color-success-300: var(--success-300);
+  --color-success-400: var(--success-400);
+  --color-success-500: var(--success-500);
+  --color-success-600: var(--success-600);
+  --color-success-700: var(--success-700);
+  --color-success-800: var(--success-800);
+  --color-success-900: var(--success-900);
+
+  /* Red aliases (error scale) — legacy utilities */
+  --color-red-50: var(--red-50);
+  --color-red-100: var(--red-100);
+  --color-red-200: var(--red-200);
+  --color-red-500: var(--red-500);
+  --color-red-600: var(--red-600);
+  --color-red-700: var(--red-700);
+  --background-color-red-500: var(--error-fill-500);
+  --background-color-red-600: var(--error-fill-600);
+
+  /* Text */
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-disabled: var(--text-disabled);
+
+  /* Chrome */
+  --color-icon: var(--icon);
+  --color-border-subtle: var(--border-subtle);
+  --color-divider: var(--divider);
+  --color-surface: var(--surface);
+  /* bg-white / border-white / ring-white follow the theme surface (dark in dark mode);
+     text-white stays pure white for text on solid fills. */
+  --color-white: #ffffff;
+  --background-color-white: var(--white);
+  --border-color-white: var(--white);
+  --ring-color-white: var(--white);
+
+  /* Status */
+  --color-success: var(--success);
+  --color-success-text: var(--success-text);
+  --color-success-subtle: var(--success-subtle);
+  --color-danger: var(--danger);
+  --color-danger-light: var(--danger-light);
+  --background-color-danger: var(--danger-fill);
+  --background-color-danger-light: var(--danger-light-fill);
+  --border-color-danger: var(--danger-fill);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-danger-background: var(--danger-background);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+
+  /* Accents */
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-red: var(--accent-red);
+  --color-accent-blue-gray: var(--accent-blue-gray);
+  --color-accent-slate: var(--accent-slate);
+}
+
+@theme inline {
+  /* Flat brand teal for large surfaces that carry white text */
+  --color-brand: var(--toast-success);
+}
+
+@utility bg-primary-gradient {
+  background-image: var(--primary-gradient);
+}
+
+/* Scrollbar stays invisible until the pointer is over the scroll area. */
+@utility scrollbar-on-hover {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 150ms ease;
+
+  &:hover,
+  &:focus-within {
+    scrollbar-color: var(--natural-300) transparent;
+  }
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: transparent;
+  }
+
+  &:hover::-webkit-scrollbar-thumb,
+  &:focus-within::-webkit-scrollbar-thumb {
+    background-color: var(--natural-300);
+  }
+}
+
+@utility bg-canvas-radial {
+  background: radial-gradient(
+    ellipse at center,
+    var(--white) 0%,
+    var(--primary-50) 72%
+  );
+}
+
+:root {
+  /* Primary scale (teal) */
+  --primary-50: #e5f6ee;
+  --primary-100: #B3C8C7;
+  --primary-200: #31948C;
+  --primary-300: #4d9c89;
+  --primary-400: #2a7a6e;
+  --primary-500: #014f49;
+  --primary-600: #184743;
+  --primary-700: #123532;
+  --primary-800: #0c2422;
+  --primary-900: #061211;
+  --primary-gradient: linear-gradient(90deg, #006a62 0%, #1e3e3b 100%);
+  /* Success toast: flat teal, dark enough for white text */
+  --toast-success: #00796f;
+
+  /* Solid fills (bg-primary-500…800). Same as the scale in light mode. */
+  --primary-fill-500: var(--primary-500);
+  --primary-fill-600: var(--primary-600);
+  --primary-fill-700: var(--primary-700);
+  --primary-fill-800: var(--primary-800);
+
+  /* Grays (natural) — reserved 01 = white, 02 = near-black */
+  --natural-25: #ffffff;
+  --natural-50: #fafafa;
+  --natural-100: #f5f5f5;
+  --natural-200: #e5e5e5;
+  --natural-300: #d4d4d4;
+  --natural-400: #a3a3a3;
+  --natural-500: #737373;
+  --natural-600: #525252;
+  --natural-700: #404040;
+  --natural-800: #262626;
+  --natural-900: #171717;
+  --natural-fill-900: var(--natural-900);
+
+  /* Gray — table header background */
+  --gray-400: #f3f5f7;
+
+  /* Error */
+  --error-50: #fef2f2;
+  --error-100: #fee2e2;
+  --error-200: #fecaca;
+  --error-300: #fca5a5;
+  --error-400: #f87171;
+  --error-500: #ef4444;
+  --error-600: #dc2626;
+  --error-700: #b91c1c;
+  --error-800: #991b1b;
+  --error-900: #7f1d1d;
+  --error-fill-500: var(--error-500);
+  --error-fill-600: var(--error-600);
+
+  /* Warning */
+  --warning-50: #fffbeb;
+  --warning-100: #fef3c7;
+  --warning-200: #fde68a;
+  --warning-300: #fcd34d;
+  --warning-400: #fbbf24;
+  --warning-500: #f59e0b;
+  --warning-600: #d97706;
+  --warning-700: #b45309;
+  --warning-800: #92400e;
+  --warning-900: #78350f;
+
+  /* Success */
+  --success-50: #f0fdf4;
+  --success-100: #dcfce7;
+  --success-200: #bbf7d0;
+  --success-300: #86efac;
+  --success-400: #4ade80;
+  --success-500: #22c55e;
+  --success-600: #16a34a;
+  --success-700: #15803d;
+  --success-800: #166534;
+  --success-900: #14532d;
+
+  /* Red aliases */
+  --red-50: var(--error-50);
+  --red-100: var(--error-100);
+  --red-200: var(--error-200);
+  --red-500: var(--error-500);
+  --red-600: var(--error-600);
+  --red-700: var(--error-700);
+
+  /* Text */
+  --text-primary: var(--natural-900);
+  --text-secondary: var(--natural-700);
+  --text-tertiary: var(--natural-500);
+  --text-disabled: var(--natural-400);
+
+  /* Chrome */
+  --icon: var(--natural-600);
+  --border-subtle: var(--natural-200);
+  --divider: var(--natural-200);
+  --surface: var(--natural-50);
+  --white: var(--natural-25);
+
+  /* Status semantics */
+  --success: var(--success-500);
+  --success-text: var(--success-700);
+  --success-subtle: var(--success-50);
+  --danger: var(--error-600);
+  --danger-light: var(--error-500);
+  --danger-subtle: var(--error-400);
+  --danger-background: var(--error-50);
+  --danger-fill: var(--danger);
+  --danger-light-fill: var(--danger-light);
+  --warning: var(--warning-500);
+  --warning-subtle: var(--warning-50);
+
+  /* Accents */
+  --accent-purple: #a78bfa;
+  --accent-red: var(--error-500);
+  --accent-blue-gray: #536478;
+  --accent-slate: var(--natural-400);
+
+  /* Input / popup chrome over glass */
+  --input-glass: rgb(255 255 255 / 0.5);
+  --popup-border: rgb(255 255 255 / 0.65);
+
+  /* shadcn semantic tokens */
+  --background: #ffffff;
+  --foreground: var(--natural-900);
+  --card: rgb(255 255 255 / 0.38);
+  --card-foreground: var(--natural-900);
+  --popover: rgb(255 255 255 / 0.78);
+  --popover-foreground: var(--natural-900);
+  --primary: var(--primary-500);
+  --primary-foreground: #ffffff;
+  --secondary: var(--primary-50);
+  --secondary-foreground: var(--primary-700);
+  --muted: var(--natural-100);
+  --muted-foreground: var(--natural-500);
+  --accent: var(--primary-50);
+  --accent-foreground: var(--primary-700);
+  --destructive: var(--error-600);
+  --border: var(--natural-200);
+  --input: var(--natural-200);
+  --ring: var(--primary-500);
+  --chart-1: var(--primary-500);
+  --chart-2: #a78bfa;
+  --chart-3: var(--warning-500);
+  --chart-4: var(--error-500);
+  --chart-5: var(--natural-400);
+  --radius: 0.625rem;
+  --sidebar: rgb(255 255 255 / 0.42);
+  --sidebar-foreground: var(--natural-700);
+  --sidebar-primary: var(--primary-500);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgb(255 255 255 / 0.55);
+  --sidebar-accent-foreground: var(--primary-700);
+  --sidebar-border: rgb(255 255 255 / 0.55);
+  --sidebar-ring: var(--primary-500);
+}
+
+/*
+ * Dark theme — teal-tinted near-black surfaces.
+ * The brand scales are inverted (low steps = dark tints, high steps = light
+ * text), so existing utilities like bg-natural-100, text-natural-900,
+ * bg-primary-50 and text-primary-800 read correctly without dark: variants.
+ * Semantic aliases in :root (text-*, border-subtle, danger-*, …) follow along.
+ */
+.dark {
+  color-scheme: dark;
+
+  /* Primary (teal) — brighter for readability on dark */
+  --primary-50: #0f2826;
+  --primary-100: #143a36;
+  --primary-200: #1d6a61;
+  --primary-300: #1f7a6f;
+  --primary-400: #2fa596;
+  --primary-500: #3cbfae;
+  --primary-600: #5fcfbf;
+  --primary-700: #8adfd2;
+  --primary-800: #b5ebe2;
+  --primary-900: #dcf6f1;
+  --primary-fill-500: #11897c;
+  --primary-fill-600: #0e766b;
+  --primary-fill-700: #0c645b;
+  --primary-fill-800: #0a524b;
+  --primary-gradient: linear-gradient(90deg, #0f8276 0%, #19504a 100%);
+  --toast-success: #0e766b;
+
+  /* Grays (natural) — 25 is the raised surface ("white"), 900 the strongest text */
+  --natural-25: #111a19;
+  --natural-50: #141e1d;
+  --natural-100: #1a2524;
+  --natural-200: #263331;
+  --natural-300: #34423f;
+  --natural-400: #66746f;
+  --natural-500: #8b9895;
+  --natural-600: #a9b4b2;
+  --natural-700: #c4ccca;
+  --natural-800: #dce2e0;
+  --natural-900: #eef2f1;
+  --natural-fill-900: #000000;
+
+  --gray-400: #16211f;
+
+  /* Error */
+  --error-50: #2a1416;
+  --error-100: #3d181b;
+  --error-200: #5e1f23;
+  --error-300: #8c2a2f;
+  --error-400: #e05a5a;
+  --error-500: #f87171;
+  --error-600: #fb8b8b;
+  --error-700: #fca5a5;
+  --error-800: #fecaca;
+  --error-900: #fee2e2;
+  --error-fill-500: #dc2626;
+  --error-fill-600: #b91c1c;
+
+  /* Warning */
+  --warning-50: #2b2110;
+  --warning-100: #3b2c10;
+  --warning-200: #5c4312;
+  --warning-300: #8a6416;
+  --warning-400: #e0a526;
+  --warning-500: #f5b440;
+  --warning-600: #f8c35c;
+  --warning-700: #fbd27d;
+  --warning-800: #fde3a7;
+  --warning-900: #fef1d0;
+
+  /* Success */
+  --success-50: #0f2519;
+  --success-100: #12321f;
+  --success-200: #174a2c;
+  --success-300: #1f6e3e;
+  --success-400: #29a35a;
+  --success-500: #34c26b;
+  --success-600: #4fd585;
+  --success-700: #74e3a0;
+  --success-800: #a9efc4;
+  --success-900: #d8f8e4;
+
+  /* Status fills that carry white text */
+  --danger-fill: #dc2626;
+  --danger-light-fill: #ef4444;
+
+  --accent-blue-gray: #8fa1b5;
+
+  --input-glass: rgb(255 255 255 / 0.04);
+  --popup-border: rgb(255 255 255 / 0.1);
+
+  /* shadcn semantic tokens */
+  --background: #0a1110;
+  --card: rgb(17 26 25 / 0.6);
+  --popover: rgb(17 26 25 / 0.94);
+  --primary: var(--primary-fill-500);
+  --primary-foreground: #ffffff;
+  --destructive: #ef4444;
+  --input: var(--natural-300);
+  --sidebar: rgb(14 30 28 / 0.6);
+  --sidebar-primary: var(--primary-fill-500);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgb(255 255 255 / 0.06);
+  --sidebar-border: rgb(255 255 255 / 0.08);
+}
+
+/* The dashed centre line from the logo's road, used to join the steps. */
+@utility road-x {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--primary-200) 0 14px,
+    transparent 14px 26px
+  );
+}
+
+@utility road-y {
+  background-image: repeating-linear-gradient(
+    180deg,
+    var(--primary-200) 0 14px,
+    transparent 14px 26px
+  );
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Frosted surfaces sit outside @layer so they win over solid bg-white / bg-card utilities. */
+:root {
+  --glass-blur: blur(22px) saturate(1.8);
+  --glass-bg: rgb(255 255 255 / 0.52);
+  --glass-bg-card: rgb(255 255 255 / 0.38);
+  --glass-bg-strong: rgb(255 255 255 / 0.74);
+  --glass-bg-soft: rgb(255 255 255 / 0.38);
+  --glass-shadow:
+    0 10px 40px rgb(23 23 23 / 0.06),
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 0 0 1px rgb(255 255 255 / 0.5);
+}
+
+.glass-canvas {
+  /* background-color: #f7fbf3;
+  background-image: linear-gradient(180deg, #d4e8cc 0%, #f7fbf3 46%, #ffffff 100%); */
+  
+  background-color: #ffffff;
+  background-image: none;
+}
+
+.glass-panel,
+.glass-bar,
+:where(
+  [data-slot="card"],
+  [data-slot="alert"],
+  [data-slot="sidebar-inner"],
+  [data-slot="dialog-content"],
+  [data-slot="dropdown-menu-content"],
+  [data-slot="dropdown-menu-sub-content"],
+  [data-slot="popover-content"],
+  [data-slot="select-content"],
+  [data-slot="sheet-content"]
+) {
+  background-color: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+[data-slot="card"] {
+  background-color: var(--glass-bg-card);
+}
+
+.glass-bar,
+:where([data-slot="sidebar-inner"]) {
+  background-color: var(--glass-bg-soft);
+  -webkit-backdrop-filter: blur(28px) saturate(1.85);
+  backdrop-filter: blur(28px) saturate(1.85);
+}
+
+:where(
+  [data-slot="dialog-content"],
+  [data-slot="dropdown-menu-content"],
+  [data-slot="dropdown-menu-sub-content"],
+  [data-slot="popover-content"],
+  [data-slot="select-content"],
+  [data-slot="sheet-content"]
+) {
+  background-color: var(--glass-bg-strong);
+  border-color: var(--popup-border);
+}
+
+:where([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
+  background-color: var(--input-glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+}
+
+:where([data-slot="sidebar-inner"]) {
+  background-image: none;
+}
+
+.dark {
+  --glass-bg: rgb(17 26 25 / 0.72);
+  --glass-bg-card: rgb(17 26 25 / 0.6);
+  --glass-bg-strong: rgb(17 26 25 / 0.94);
+  --glass-bg-soft: rgb(14 30 28 / 0.62);
+  --glass-shadow:
+    0 10px 40px rgb(0 0 0 / 0.4),
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    inset 0 0 0 1px rgb(255 255 255 / 0.05);
+}
+
+.dark .glass-canvas {
+  background-color: #0a1110;
+  background-image: radial-gradient(
+    ellipse 120% 60% at 50% 0%,
+    rgb(17 137 124 / 0.12) 0%,
+    transparent 70%
+  );
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-panel,
+  .glass-bar,
+  :where(
+    [data-slot="card"],
+    [data-slot="alert"],
+    [data-slot="sidebar-inner"],
+    [data-slot="dialog-content"],
+    [data-slot="dropdown-menu-content"],
+    [data-slot="popover-content"],
+    [data-slot="select-content"],
+    [data-slot="sheet-content"],
+    [data-slot="input"],
+    [data-slot="textarea"],
+    [data-slot="select-trigger"]
+  ) {
+    background-color: rgb(255 255 255 / 0.94);
+  }
+
+  .dark :is(
+    .glass-panel,
+    .glass-bar,
+    [data-slot="card"],
+    [data-slot="alert"],
+    [data-slot="sidebar-inner"],
+    [data-slot="dialog-content"],
+    [data-slot="dropdown-menu-content"],
+    [data-slot="popover-content"],
+    [data-slot="select-content"],
+    [data-slot="sheet-content"],
+    [data-slot="input"],
+    [data-slot="textarea"],
+    [data-slot="select-trigger"]
+  ) {
+    background-color: #111a19;
+  }
+}
+
+/*
+ * Landing page motion. Every animation plays once or twice and then rests on
+ * the finished state, which is also what reduced motion shows from the start.
+ * Set `--i` on an element to place it in a sequence.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="hidden"] {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+
+  [data-reveal="shown"] {
+    transition:
+      opacity 700ms ease-out var(--reveal-delay, 0ms),
+      transform 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+  }
+
+  /* On page load */
+  .motion-rise {
+    animation: motion-rise 800ms cubic-bezier(0.16, 1, 0.3, 1)
+      calc(var(--i, 0) * 110ms) both;
+  }
+
+  .motion-settle {
+    animation: motion-settle 2200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .motion-arrive {
+    animation: motion-arrive 1400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .motion-flow {
+    animation: motion-flow 4500ms cubic-bezier(0.2, 0.6, 0.3, 1) both;
+  }
+
+  /* When the surrounding Reveal comes into view */
+  [data-reveal="shown"] {
+    .motion-road-x {
+      animation: motion-road-x 3600ms cubic-bezier(0.45, 0, 0.3, 1) 300ms both;
+    }
+
+    .motion-road-y {
+      animation: motion-road-y 2400ms ease-out 200ms both;
+    }
+
+    .motion-drive {
+      animation: motion-drive 3600ms cubic-bezier(0.45, 0, 0.3, 1) 300ms both;
+    }
+
+    .motion-pop {
+      animation: motion-pop 500ms cubic-bezier(0.16, 1, 0.3, 1)
+        calc(500ms + var(--i, 0) * 110ms) both;
+    }
+
+    .motion-queue {
+      animation: motion-queue 700ms cubic-bezier(0.16, 1, 0.3, 1)
+        calc(400ms + var(--i, 0) * 110ms) both;
+    }
+
+    .motion-scan {
+      animation: motion-scan 1500ms ease-in-out 500ms 2 both;
+    }
+  }
+}
+
+@media print {
+  [data-reveal="hidden"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes motion-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes motion-settle {
+  from {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes motion-arrive {
+  from {
+    transform: var(--arrive);
+  }
+}
+
+@keyframes motion-flow {
+  from {
+    stroke-dashoffset: 800;
+  }
+}
+
+@keyframes motion-road-x {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes motion-road-y {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes motion-drive {
+  from {
+    left: 0;
+  }
+}
+
+@keyframes motion-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes motion-queue {
+  from {
+    opacity: 0;
+    transform: translateX(160px);
+  }
+}
+
+@keyframes motion-scan {
+  0% {
+    opacity: 1;
+    top: 8%;
+  }
+  50% {
+    top: 88%;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    top: 8%;
+  }
+}
